@@ -40,7 +40,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install dev tools
-        run: python -m pip install --upgrade pytest ruff aiohttp
+        run: python -m pip install --upgrade pytest "ruff==0.17.7" aiohttp
 
       - name: Ruff lint
         run: ruff check custom_components tests
