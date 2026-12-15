@@ -54,9 +54,7 @@ class CovauCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.entry = entry
         self.account_no: str = entry.data[CONF_ACCOUNT_NO]
         self.password: str = entry.data[CONF_PASSWORD]
-        self.client = client or CovauClient(
-            session=async_create_clientsession(hass)
-        )
+        self.client = client or CovauClient(session=async_create_clientsession(hass))
 
     async def async_shutdown(self) -> None:
         """Close resources."""

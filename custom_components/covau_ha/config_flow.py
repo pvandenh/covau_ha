@@ -6,11 +6,10 @@ from collections.abc import Mapping
 import logging
 from typing import Any
 
-import voluptuous as vol
-
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 from homeassistant.helpers import selector
 from homeassistant.helpers.aiohttp_client import async_create_clientsession
+import voluptuous as vol
 
 from .api import CovauApiError, CovauAuthError, CovauClient
 from .const import CONF_ACCOUNT_NO, CONF_PASSWORD, DOMAIN
