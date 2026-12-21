@@ -344,15 +344,43 @@ def test_get_usage_daily_uses_explicit_start_date() -> None:
 
 def test_build_tariff_schedule_learns_hours_and_fills_solar_gaps() -> None:
     readings = [
-        {"category": "Off Peak - EV", "readDatetime": "12/12/2026 01:00:00", "readValue": "0.1"},
-        {"category": "Off Peak", "readDatetime": "12/12/2026 07:00:00", "readValue": "0.2"},
+        {
+            "category": "Off Peak - EV",
+            "readDatetime": "12/12/2026 01:00:00",
+            "readValue": "0.1",
+        },
+        {
+            "category": "Off Peak",
+            "readDatetime": "12/12/2026 07:00:00",
+            "readValue": "0.2",
+        },
         # 09:00 and 10:00 omitted (solar export only) — should gap-fill to off_peak
-        {"category": "Standard FiT", "readDatetime": "12/12/2026 09:30:00", "readValue": "0.5"},
-        {"category": "Off Peak - Free", "readDatetime": "12/12/2026 11:00:00", "readValue": "1.0"},
-        {"category": "Off Peak - Free", "readDatetime": "12/12/2026 12:00:00", "readValue": "1.0"},
-        {"category": "Off Peak", "readDatetime": "12/12/2026 14:00:00", "readValue": "0.3"},
+        {
+            "category": "Standard FiT",
+            "readDatetime": "12/12/2026 09:30:00",
+            "readValue": "0.5",
+        },
+        {
+            "category": "Off Peak - Free",
+            "readDatetime": "12/12/2026 11:00:00",
+            "readValue": "1.0",
+        },
+        {
+            "category": "Off Peak - Free",
+            "readDatetime": "12/12/2026 12:00:00",
+            "readValue": "1.0",
+        },
+        {
+            "category": "Off Peak",
+            "readDatetime": "12/12/2026 14:00:00",
+            "readValue": "0.3",
+        },
         {"category": "Peak", "readDatetime": "12/12/2026 17:00:00", "readValue": "0.4"},
-        {"category": "Off Peak", "readDatetime": "12/12/2026 23:00:00", "readValue": "0.1"},
+        {
+            "category": "Off Peak",
+            "readDatetime": "12/12/2026 23:00:00",
+            "readValue": "0.1",
+        },
     ]
 
     schedule = build_tariff_schedule(readings)

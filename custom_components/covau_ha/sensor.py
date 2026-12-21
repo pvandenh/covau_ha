@@ -129,9 +129,7 @@ async def async_setup_entry(
 
         if _service_has_ev_tier(service_data):
             entities.append(
-                CovauDailyOffPeakEvUsageSensor(
-                    coordinator, entry, seq_product_item_id
-                )
+                CovauDailyOffPeakEvUsageSensor(coordinator, entry, seq_product_item_id)
             )
             if totals.get("off_peak_ev_cost") is not None:
                 entities.append(
@@ -605,9 +603,7 @@ class CovauTariffRateSensor(CovauServiceSensorBase):
 
     @property
     def _prefer_gst_inclusive(self) -> bool:
-        return bool(
-            self._entry.options.get(CONF_GST_INCLUSIVE, DEFAULT_GST_INCLUSIVE)
-        )
+        return bool(self._entry.options.get(CONF_GST_INCLUSIVE, DEFAULT_GST_INCLUSIVE))
 
     @property
     def native_value(self) -> float | None:
@@ -763,9 +759,7 @@ class CovauCurrentFitPriceSensor(CovauServiceSensorBase):
         peak_window = str(
             options.get(CONF_FIT_PEAK_WINDOW, DEFAULT_FIT_PEAK_WINDOW) or ""
         )
-        low_window = str(
-            options.get(CONF_FIT_LOW_WINDOW, DEFAULT_FIT_LOW_WINDOW) or ""
-        )
+        low_window = str(options.get(CONF_FIT_LOW_WINDOW, DEFAULT_FIT_LOW_WINDOW) or "")
         raw_low_rate = options.get(CONF_FIT_LOW_RATE, DEFAULT_FIT_LOW_RATE)
         low_rate_cents = (
             float(raw_low_rate) if raw_low_rate is not None else DEFAULT_FIT_LOW_RATE

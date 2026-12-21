@@ -215,7 +215,10 @@ class CovauCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             return cached[1]
         rate_details = await self.client.get_rate_details(seq_product_item_id)
         if isinstance(rate_details, dict) and rate_details.get("pricings"):
-            self._rate_details_cache[seq_product_item_id] = (now_monotonic, rate_details)
+            self._rate_details_cache[seq_product_item_id] = (
+                now_monotonic,
+                rate_details,
+            )
         return rate_details
 
     async def _maybe_import_statistics(
@@ -234,8 +237,7 @@ class CovauCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         cached = self._last_stats_import.get(seq_product_item_id)
         if (
             cached is not None
-            and (now_monotonic - cached[0])
-            < STATISTICS_IMPORT_INTERVAL.total_seconds()
+            and (now_monotonic - cached[0]) < STATISTICS_IMPORT_INTERVAL.total_seconds()
         ):
             return cached[1]
 

@@ -198,7 +198,9 @@ def _ensure_homeassistant_stubs() -> None:
             if self._unique_id in self._existing_unique_ids:
                 raise _AbortFlow("already_configured")
 
-        def _abort_if_unique_id_mismatch(self, *, reason: str = "wrong_account") -> None:
+        def _abort_if_unique_id_mismatch(
+            self, *, reason: str = "wrong_account"
+        ) -> None:
             entry = self._reconfigure_entry
             if entry is not None and entry.data.get("account_no") != self._unique_id:
                 raise _AbortFlow(reason)
@@ -316,7 +318,7 @@ def _ensure_homeassistant_stubs() -> None:
     ha_entity_reg.async_get = lambda hass: None  # type: ignore[attr-defined]
     ha_entity_reg.async_entries_for_device = lambda *args, **kwargs: []  # type: ignore[attr-defined]
     ha_entity_plat.AddEntitiesCallback = Any  # type: ignore[attr-defined]
-    ha_event.async_track_time_change = lambda *args, **kwargs: (lambda: None)  # type: ignore[attr-defined]
+    ha_event.async_track_time_change = lambda *args, **kwargs: lambda: None  # type: ignore[attr-defined]
 
     class UpdateFailed(Exception):
         """Stub UpdateFailed."""

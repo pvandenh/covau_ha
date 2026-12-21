@@ -32,9 +32,7 @@ def _async_cleanup_legacy_device(hass: HomeAssistant, entry: CovauConfigEntry) -
         device_registry.async_remove_device(legacy_device.id)
 
 
-async def _async_update_listener(
-    hass: HomeAssistant, entry: CovauConfigEntry
-) -> None:
+async def _async_update_listener(hass: HomeAssistant, entry: CovauConfigEntry) -> None:
     """Reload the integration when options are updated."""
     await hass.config_entries.async_reload(entry.entry_id)
 

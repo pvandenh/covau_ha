@@ -41,7 +41,9 @@ async def async_register_frontend(hass: HomeAssistant) -> bool:
         from homeassistant.components.frontend import add_extra_js_url
         from homeassistant.components.http import StaticPathConfig
     except ImportError:
-        _LOGGER.debug("HA frontend/http helpers unavailable; skipping card registration")
+        _LOGGER.debug(
+            "HA frontend/http helpers unavailable; skipping card registration"
+        )
         return False
 
     try:

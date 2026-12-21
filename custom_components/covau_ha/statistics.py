@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
-from datetime import date, datetime, timezone, tzinfo
+from datetime import UTC, date, datetime, tzinfo
 import logging
 import re
 from typing import Any
@@ -82,9 +82,7 @@ def aggregate_interval_readings_by_hour(
         if value is None:
             continue
 
-        hour_utc = local_dt.replace(minute=0, second=0, microsecond=0).astimezone(
-            timezone.utc
-        )
+        hour_utc = local_dt.replace(minute=0, second=0, microsecond=0).astimezone(UTC)
         buckets[category][hour_utc] += value
 
     return {
@@ -129,7 +127,7 @@ def aggregate_daily_readings_by_day(
 
         day_utc = local_dt.replace(
             hour=0, minute=0, second=0, microsecond=0
-        ).astimezone(timezone.utc)
+        ).astimezone(UTC)
         buckets[category][day_utc] += value
 
     return {
@@ -160,9 +158,9 @@ def build_cumulative_points(
 def _parse_recorder_start(raw_start: Any) -> datetime | None:
     """Convert a recorder StatisticsRow start value to a UTC datetime."""
     if isinstance(raw_start, (int, float)):
-        return datetime.fromtimestamp(raw_start, tz=timezone.utc)
+        return datetime.fromtimestamp(raw_start, tz=UTC)
     if isinstance(raw_start, datetime):
-        return raw_start.astimezone(timezone.utc)
+        return raw_start.astimezone(UTC)
     return None
 
 

@@ -6,10 +6,9 @@ import asyncio
 from typing import Any
 from unittest.mock import AsyncMock, patch
 
-import pytest
-
 from homeassistant.config_entries import AbortFlow, ConfigEntry
 from homeassistant.core import HomeAssistant
+import pytest
 
 from custom_components.covau_ha.api import CovauApiError, CovauAuthError
 from custom_components.covau_ha.config_flow import CovauConfigFlow, CovauOptionsFlow

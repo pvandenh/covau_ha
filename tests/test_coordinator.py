@@ -265,7 +265,10 @@ def test_coordinator_fetches_billing_and_handles_non_fatal_billing_error() -> No
     assert data["billing"]["customerBalance"] == 0.0
     assert data["billing"]["invoiceDueDate"] == "2026-12-22"
     assert data["transactions"][0]["amount"] == -210.0
-    assert data["services"]["100001"]["usage_period"]["last_finalised_date"] == "2026-12-13"
+    assert (
+        data["services"]["100001"]["usage_period"]["last_finalised_date"]
+        == "2026-12-13"
+    )
 
     # Billing endpoint failure should not break service polling
     client.get_billing.side_effect = CovauApiError("temporary 503")

@@ -188,9 +188,7 @@ def test_setup_entry_adds_tariff_and_multitier_sensors() -> None:
     assert not any(isinstance(e, CovauDailyPeakCostSensor) for e in added)
     assert any(isinstance(e, CovauCurrentTariffSensor) for e in added)
 
-    ev_sensor = next(
-        e for e in added if isinstance(e, CovauDailyOffPeakEvUsageSensor)
-    )
+    ev_sensor = next(e for e in added if isinstance(e, CovauDailyOffPeakEvUsageSensor))
     assert ev_sensor.native_value == 18.5
     assert ev_sensor.extra_state_attributes == {
         "period_start_date": "2026-12-03",
@@ -211,7 +209,9 @@ def test_setup_entry_adds_tariff_and_multitier_sensors() -> None:
     assert by_slug["daily_supply_charge"]._attr_name == "Tariff Daily Supply Charge"
     assert by_slug["feed_in_peak_step_1"].native_value == -10.0
     assert by_slug["feed_in_peak_step_1"].native_unit_of_measurement == "c/kWh"
-    assert by_slug["feed_in_peak_step_1"].extra_state_attributes["gst_included"] is False
+    assert (
+        by_slug["feed_in_peak_step_1"].extra_state_attributes["gst_included"] is False
+    )
 
 
 def test_tariff_rate_sensor_respects_gst_exclusive_option() -> None:
@@ -249,7 +249,9 @@ def test_current_tariff_sensor_reports_aud_per_kwh_for_active_hour() -> None:
     coordinator, entry = _make_coordinator_and_entry()
     # conftest.py sets dt_util.now() to 2026-12-14 12:00 UTC (Monday, hour 12)
     coordinator.data["services"]["100001"]["tariff_schedule"] = {
-        "weekday": {str(h): ("off_peak_free" if h == 12 else "peak") for h in range(24)},
+        "weekday": {
+            str(h): ("off_peak_free" if h == 12 else "peak") for h in range(24)
+        },
         "weekend": {str(h): "off_peak" for h in range(24)},
     }
     coordinator.data["services"]["100001"]["rates"] = [
@@ -316,9 +318,7 @@ def test_account_billing_sensors_created_and_populated() -> None:
 
     balance = next(e for e in added if isinstance(e, CovauAccountBalanceSensor))
     due_date = next(e for e in added if isinstance(e, CovauInvoiceDueDateSensor))
-    last_payment = next(
-        e for e in added if isinstance(e, CovauLastPaymentAmountSensor)
-    )
+    last_payment = next(e for e in added if isinstance(e, CovauLastPaymentAmountSensor))
 
     assert balance.device_info.name == "CovaU Account"
     assert balance.device_info.model == "Account"

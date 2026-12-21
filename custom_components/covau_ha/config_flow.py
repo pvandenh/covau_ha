@@ -314,9 +314,7 @@ class CovauOptionsFlow(OptionsFlow):
                     vol.Optional(
                         CONF_FIT_LOW_RATE,
                         default=float(
-                            current_values.get(
-                                CONF_FIT_LOW_RATE, DEFAULT_FIT_LOW_RATE
-                            )
+                            current_values.get(CONF_FIT_LOW_RATE, DEFAULT_FIT_LOW_RATE)
                         ),
                     ): selector.NumberSelector(
                         selector.NumberSelectorConfig(

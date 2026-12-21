@@ -166,9 +166,7 @@ def extract_last_finalised_date(
     return latest
 
 
-def parse_covau_day_month(
-    value: str | None, reference_date: date
-) -> date | None:
+def parse_covau_day_month(value: str | None, reference_date: date) -> date | None:
     """Parse a CovaU day-month string ("DD Mon", no year) relative to reference_date.
 
     If the parsed date in reference_date.year is after reference_date (for
@@ -283,9 +281,7 @@ def normalize_usage_category(raw_category: Any) -> str | None:
     while keeping multi-tier off-peak categories ("Off Peak - EV",
     "Off Peak - Free") distinct.
     """
-    category = "".join(
-        ch for ch in str(raw_category or "").lower() if ch.isalnum()
-    )
+    category = "".join(ch for ch in str(raw_category or "").lower() if ch.isalnum())
     if category == "peak":
         return "peak"
     if category == "offpeak":
@@ -451,10 +447,7 @@ def is_consumption_energy_rate(rate: dict[str, Any]) -> bool:
         return False
     slug = str(rate.get("slug") or "")
     return not (
-        "feed_in" in slug
-        or "fit" in slug
-        or "supply" in slug
-        or "daily" in slug
+        "feed_in" in slug or "fit" in slug or "supply" in slug or "daily" in slug
     )
 
 
@@ -533,9 +526,7 @@ def parse_time_windows(spec: str | None) -> list[tuple[int, int]]:
     return windows
 
 
-def is_in_time_windows(
-    now_local: datetime, windows: list[tuple[int, int]]
-) -> bool:
+def is_in_time_windows(now_local: datetime, windows: list[tuple[int, int]]) -> bool:
     """Return True if now_local falls within any parsed (start_min, end_min) range."""
     if not windows:
         return False
@@ -576,9 +567,8 @@ def match_rate_for_category(
         elif category_key == "off_peak":
             if "off_peak" in slug and "ev" not in slug and "free" not in slug:
                 candidates.append(rate)
-        elif category_key == "peak":
-            if "peak" in slug and "off_peak" not in slug:
-                candidates.append(rate)
+        elif category_key == "peak" and "peak" in slug and "off_peak" not in slug:
+            candidates.append(rate)
 
     if not candidates:
         return None
@@ -704,9 +694,7 @@ def resolve_current_fit_price(
     if not isinstance(rates, list) or not rates:
         return None
 
-    fit_rates = [
-        r for r in rates if isinstance(r, dict) and is_fit_energy_rate(r)
-    ]
+    fit_rates = [r for r in rates if isinstance(r, dict) and is_fit_energy_rate(r)]
     if not fit_rates:
         return None
 
@@ -733,9 +721,7 @@ def resolve_current_fit_price(
     off_peak_rate = _prefer_step_1(off_peak_candidates)
     low_api_rate = _prefer_step_1(low_candidates)
     default_rate = (
-        off_peak_rate
-        or _prefer_step_1(other_candidates)
-        or _prefer_step_1(fit_rates)
+        off_peak_rate or _prefer_step_1(other_candidates) or _prefer_step_1(fit_rates)
     )
     if default_rate is None:
         return None
@@ -910,10 +896,9 @@ def build_daily_usage_summary(
                 if cost is not None:
                     cost_totals["standard_fit_credit"] += cost
                     has_cost["standard_fit_credit"] = True
-            elif category == "daily":
-                if cost is not None:
-                    cost_totals["supply_charge_cost"] += cost
-                    has_cost["supply_charge_cost"] = True
+            elif category == "daily" and cost is not None:
+                cost_totals["supply_charge_cost"] += cost
+                has_cost["supply_charge_cost"] = True
 
     result: dict[str, float | None] = {
         key: round(total, 4) for key, total in usage_totals.items()

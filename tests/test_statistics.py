@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import asyncio
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta, timezone
 import sys
 import types
 from typing import Any
@@ -74,11 +74,11 @@ def test_aggregate_interval_readings_by_hour_handles_dst_and_cutoff() -> None:
     assert "peak" not in buckets
     assert "daily" not in buckets
     assert buckets["off_peak_ev"] == {
-        datetime(2026, 12, 11, 14, 0, tzinfo=timezone.utc): 0.375,
-        datetime(2026, 12, 12, 13, 0, tzinfo=timezone.utc): 0.5,
+        datetime(2026, 12, 11, 14, 0, tzinfo=UTC): 0.375,
+        datetime(2026, 12, 12, 13, 0, tzinfo=UTC): 0.5,
     }
     assert buckets["standard_fit"] == {
-        datetime(2026, 12, 12, 1, 0, tzinfo=timezone.utc): 1.2,
+        datetime(2026, 12, 12, 1, 0, tzinfo=UTC): 1.2,
     }
 
 
@@ -105,15 +105,23 @@ def test_aggregate_interval_readings_by_hour_separates_dst_fallback_hour() -> No
     )
 
     assert buckets["off_peak"] == {
-        datetime(2026, 4, 4, 15, 0, tzinfo=timezone.utc): 0.5,
-        datetime(2026, 4, 4, 16, 0, tzinfo=timezone.utc): 0.75,
+        datetime(2026, 4, 4, 15, 0, tzinfo=UTC): 0.5,
+        datetime(2026, 4, 4, 16, 0, tzinfo=UTC): 0.75,
     }
 
 
 def test_aggregate_daily_readings_by_day_respects_cutoff() -> None:
     readings = [
-        {"category": "Peak", "readDatetime": "12/12/2026 00:00:00", "readValue": "10.5"},
-        {"category": "Peak", "readDatetime": "12/13/2026 00:00:00", "readValue": "8.25"},
+        {
+            "category": "Peak",
+            "readDatetime": "12/12/2026 00:00:00",
+            "readValue": "10.5",
+        },
+        {
+            "category": "Peak",
+            "readDatetime": "12/13/2026 00:00:00",
+            "readValue": "8.25",
+        },
         {"category": "Peak", "readDatetime": "12/14/2026 00:00:00", "readValue": "1.0"},
     ]
 
@@ -122,15 +130,15 @@ def test_aggregate_daily_readings_by_day_respects_cutoff() -> None:
     )
 
     assert buckets["peak"] == {
-        datetime(2026, 12, 11, 13, 0, tzinfo=timezone.utc): 10.5,
-        datetime(2026, 12, 12, 13, 0, tzinfo=timezone.utc): 8.25,
+        datetime(2026, 12, 11, 13, 0, tzinfo=UTC): 10.5,
+        datetime(2026, 12, 12, 13, 0, tzinfo=UTC): 8.25,
     }
 
 
 def test_build_cumulative_points_continues_from_last_recorded_sum() -> None:
-    t1 = datetime(2026, 12, 11, 14, 0, tzinfo=timezone.utc)
-    t2 = datetime(2026, 12, 11, 15, 0, tzinfo=timezone.utc)
-    t3 = datetime(2026, 12, 11, 16, 0, tzinfo=timezone.utc)
+    t1 = datetime(2026, 12, 11, 14, 0, tzinfo=UTC)
+    t2 = datetime(2026, 12, 11, 15, 0, tzinfo=UTC)
+    t3 = datetime(2026, 12, 11, 16, 0, tzinfo=UTC)
 
     points = build_cumulative_points(
         {t3: 2.5, t1: 1.0, t2: 1.5},
@@ -166,8 +174,8 @@ def test_async_import_service_statistics_submits_external_statistics(
     def _statistic_data(**kwargs: Any) -> dict[str, Any]:
         return kwargs
 
-    t1 = datetime(2026, 12, 11, 14, 0, tzinfo=timezone.utc)
-    t2 = datetime(2026, 12, 11, 15, 0, tzinfo=timezone.utc)
+    t1 = datetime(2026, 12, 11, 14, 0, tzinfo=UTC)
+    t2 = datetime(2026, 12, 11, 15, 0, tzinfo=UTC)
 
     def _get_last_statistics(
         hass: Any,

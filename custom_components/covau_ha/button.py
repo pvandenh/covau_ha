@@ -35,9 +35,7 @@ class CovauAccountButtonBase(CoordinatorEntity[CovauCoordinator], ButtonEntity):
     _attr_has_entity_name = True
     _attr_entity_category = EntityCategory.DIAGNOSTIC
 
-    def __init__(
-        self, coordinator: CovauCoordinator, entry: CovauConfigEntry
-    ) -> None:
+    def __init__(self, coordinator: CovauCoordinator, entry: CovauConfigEntry) -> None:
         super().__init__(coordinator)
         self._entry = entry
         self._attr_unique_id = f"{entry.entry_id}_account_{self._key}"
