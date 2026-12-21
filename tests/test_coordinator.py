@@ -7,12 +7,11 @@ from datetime import timedelta
 from typing import Any
 from unittest.mock import AsyncMock
 
-import pytest
-
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.update_coordinator import UpdateFailed
+import pytest
 
 from custom_components.covau_ha.api import (
     CovauApiError,

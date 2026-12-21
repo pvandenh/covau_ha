@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import StrEnum
 import sys
 import types
@@ -402,8 +402,8 @@ def _ensure_homeassistant_stubs() -> None:
     ha_sensor.SensorStateClass = SensorStateClass  # type: ignore[attr-defined]
     ha_sensor.SensorEntity = SensorEntity  # type: ignore[attr-defined]
 
-    ha_dt.DEFAULT_TIME_ZONE = timezone.utc  # type: ignore[attr-defined]
-    ha_dt.now = lambda: datetime(2026, 12, 14, 12, 0, 0, tzinfo=timezone.utc)  # type: ignore[attr-defined]
+    ha_dt.DEFAULT_TIME_ZONE = UTC  # type: ignore[attr-defined]
+    ha_dt.now = lambda: datetime(2026, 12, 14, 12, 0, 0, tzinfo=UTC)  # type: ignore[attr-defined]
 
 
 _ensure_aiohttp_stub()

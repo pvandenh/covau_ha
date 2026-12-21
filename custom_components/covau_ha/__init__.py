@@ -16,9 +16,7 @@ type CovauConfigEntry = ConfigEntry[CovauCoordinator]
 PLATFORMS: list[Platform] = [Platform.SENSOR, Platform.BUTTON]
 
 
-def _async_cleanup_legacy_device(
-    hass: HomeAssistant, entry: CovauConfigEntry
-) -> None:
+def _async_cleanup_legacy_device(hass: HomeAssistant, entry: CovauConfigEntry) -> None:
     """Remove the old single-account device once its entities have migrated."""
     device_registry = dr.async_get(hass)
     legacy_device = device_registry.async_get_device(

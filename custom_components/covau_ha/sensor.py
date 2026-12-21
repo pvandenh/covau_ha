@@ -192,9 +192,7 @@ class CovauSensorBase(CoordinatorEntity[CovauCoordinator], SensorEntity):
 
     _attr_has_entity_name = True
 
-    def __init__(
-        self, coordinator: CovauCoordinator, entry: CovauConfigEntry
-    ) -> None:
+    def __init__(self, coordinator: CovauCoordinator, entry: CovauConfigEntry) -> None:
         super().__init__(coordinator)
         self._entry = entry
 
@@ -211,9 +209,7 @@ class CovauServiceSensorBase(CovauSensorBase):
         super().__init__(coordinator, entry)
         self._seq_product_item_id = seq_product_item_id
         # Preserve existing unique_id format so upgrades do not orphan entities.
-        self._attr_unique_id = (
-            f"{entry.entry_id}_{seq_product_item_id}_{self._key}"
-        )
+        self._attr_unique_id = f"{entry.entry_id}_{seq_product_item_id}_{self._key}"
 
     @property
     def _key(self) -> str:
@@ -221,8 +217,10 @@ class CovauServiceSensorBase(CovauSensorBase):
 
     @property
     def _service(self) -> dict[str, Any]:
-        return (self.coordinator.data or {}).get("services", {}).get(
-            self._seq_product_item_id, {}
+        return (
+            (self.coordinator.data or {})
+            .get("services", {})
+            .get(self._seq_product_item_id, {})
         )
 
     @property

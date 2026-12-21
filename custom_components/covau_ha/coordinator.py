@@ -128,9 +128,7 @@ class CovauCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
         self.entry = entry
         self.account_no: str = entry.data[CONF_ACCOUNT_NO]
-        self.client = client or CovauClient(
-            session=async_create_clientsession(hass)
-        )
+        self.client = client or CovauClient(session=async_create_clientsession(hass))
         self._has_authenticated_once = False
         self._rate_details_cache: dict[str, tuple[float, dict[str, Any] | None]] = {}
         self._last_stats_import: dict[str, tuple[float, dict[str, Any]]] = {}

@@ -312,9 +312,7 @@ def test_get_usage_daily_uses_provided_end_date() -> None:
     session = _FakeSession([_FakeResponse(status=200, json_data=[])])
     client = CovauClient(session=session)  # type: ignore[arg-type]
 
-    asyncio.run(
-        client.get_usage_daily("100001", days=10, end_date=date(2026, 12, 14))
-    )
+    asyncio.run(client.get_usage_daily("100001", days=10, end_date=date(2026, 12, 14)))
 
     assert len(session.calls) == 1
     assert session.calls[0]["params"] == {
