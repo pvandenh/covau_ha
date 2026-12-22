@@ -1,6 +1,7 @@
 {
   "domain": "covau_ha",
   "name": "CovaU Energy Dashboard",
+  "after_dependencies": ["frontend", "http", "recorder"],
   "codeowners": ["@pvandenh"],
   "config_flow": true,
   "dependencies": [],
@@ -9,5 +10,5 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/pvandenh/covau_ha/issues",
   "requirements": [],
-  "version": "0.1.0"
+  "version": "0.2.0"
 }

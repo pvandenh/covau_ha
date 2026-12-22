@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from homeassistant.core import HomeAssistant
@@ -9,12 +10,33 @@ from homeassistant.core import HomeAssistant
 from . import CovauConfigEntry
 from .api import redact_sensitive
 
+_REFERENCE_DIGITS_RE = re.compile(r"\b\d{5,}\b")
+
 
 def _redact_coordinator_data(raw_data: dict[str, Any]) -> dict[str, Any]:
     """Redact sensitive fields, service IDs, and addresses from coordinator data."""
     redacted = redact_sensitive(raw_data)
     if not isinstance(redacted, dict):
         return {}
+
+    raw_transactions = redacted.get("transactions")
+    if isinstance(raw_transactions, list):
+        sanitised_transactions: list[Any] = []
+        for tx in raw_transactions:
+            if isinstance(tx, dict):
+                tx_copy = dict(tx)
+                descr = tx_copy.get("descr")
+                if isinstance(descr, str):
+                    if descr.lower().startswith("invoice"):
+                        tx_copy["descr"] = "Invoice - **REDACTED**"
+                    else:
+                        tx_copy["descr"] = _REFERENCE_DIGITS_RE.sub(
+                            "**REDACTED**", descr
+                        )
+                sanitised_transactions.append(tx_copy)
+            else:
+                sanitised_transactions.append(tx)
+        redacted["transactions"] = sanitised_transactions
 
     raw_services = redacted.get("services")
     if isinstance(raw_services, dict):
